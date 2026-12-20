@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Uma pergunta pra você</title>
+<meta name="claude:search" content="Página de pedido de namoro em português. Três bichinhos desenhados (um cachorro caramelo, uma gata lilás e um vasinho de planta) esperam a resposta num campo de tulipas ao pôr do sol. Ao clicar em Sim, um buquê de tulipas feito de letras nasce na tela.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--vinho:#6b0f35;--rosa:#ff8da1;--creme:#fff3df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--rosa);color:var(--vinho);font:500 17px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font:800 clamp(38px,7vw,68px)/1.02 Grandstander,"Trebuchet MS",sans-serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:800 18px/1.1 Nunito,"Trebuchet MS",sans-serif;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+[hidden]{display:none!important}
+
+#pedido{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  background:linear-gradient(#ff8da1,#ffb3a0 48%,#ffdca6 74%);transition:opacity .9s}
+#pedido.vai{opacity:0}
+.sol{position:absolute;left:50%;bottom:20%;width:min(86vw,560px);aspect-ratio:1;border-radius:50%;background:#ffeab8;transform:translateX(-50%)}
+.nuvem{position:absolute;width:clamp(110px,20vw,240px);fill:#ffd2c9}
+.morro{position:absolute;left:0;bottom:0;width:100%;height:36%}
+.texto{position:relative;z-index:2;text-align:center;max-width:880px;padding:clamp(20px,5vh,56px) 20px 0;display:grid;gap:14px;justify-items:center}
+.texto p{max-width:46ch}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:4px}
+.botoes button{min-height:54px;padding:14px 26px;border-radius:30px;border:0;transition:transform .2s}
+#sim{background:var(--vinho);color:#fff;font-size:21px;padding-inline:40px;box-shadow:0 5px 0 #3f0520}
+#sim:active{transform:translateY(4px) scale(var(--e,1));box-shadow:0 1px 0 #3f0520}
+#sim{transform:scale(var(--e,1))}
+#nao{background:var(--creme);color:var(--vinho)}
+.turma{position:relative;z-index:2;margin-top:auto;width:min(100%,780px);padding:18px 8px clamp(46px,9vh,90px)}
+.fala{position:relative;background:#fff;border-radius:22px;padding:12px 20px;width:fit-content;max-width:min(92%,430px);min-height:50px;margin:0 auto 16px;text-align:center;font-weight:700;transition:translate .3s}
+.fala::after{content:"";position:absolute;left:calc(50% - 10px);bottom:-10px;border:solid transparent;border-width:11px 10px 0;border-top-color:#fff}
+.fala[data-q="0"]::after{left:18%}.fala[data-q="2"]::after{left:78%}
+.bichos{display:flex;justify-content:center;align-items:flex-end}
+.bichos button{flex:1;max-width:min(230px,23vh);border:0;background:none;padding:0;border-radius:30px}
+.bichos svg{display:block;width:100%;overflow:visible}
+.bichos button.pula svg{animation:pula .5s}
+.rabo{animation:rabo .5s infinite alternate ease-in-out;transform-origin:150px 190px}
+.broto{animation:broto 2.6s infinite alternate ease-in-out;transform-origin:100px 100px}
+.tulipas{position:absolute;left:0;bottom:-6px;z-index:3;width:100%;height:clamp(64px,11vh,104px);pointer-events:none}
+@keyframes pula{40%{transform:translateY(-22px) scale(.98,1.04)}}
+@keyframes rabo{from{transform:rotate(-9deg)}to{transform:rotate(14deg)}}
+@keyframes broto{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+
+#flores{position:fixed;inset:0;background:#050505;color:#ffe9e4;color-scheme:dark}
+#flores canvas{position:absolute;inset:0;width:100%;height:100%}
+#flores :focus-visible{outline-color:#ffb0b4}
+#flores h2:focus{outline:0}
+.recado{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(22px,3vh) 20px 16px;pointer-events:none}
+.recado>*{opacity:0;animation:surge 1.2s 4.4s forwards}
+.recado h2{font-size:clamp(34px,6vw,64px);text-shadow:0 2px 14px #050505}
+.carta{display:grid;gap:8px;justify-items:center;max-width:440px;font-size:16px;text-shadow:0 0 8px #050505,0 0 3px #050505}
+.carta button{pointer-events:auto;min-height:44px;padding:10px 20px;border-radius:24px;border:0;background:#ffb0b4;color:#4a0a24;font-size:16px}
+.carta small{font-size:13px;color:#d9b9b4}
+@keyframes surge{to{opacity:1}}
+@media(min-aspect-ratio:105/100){
+  .recado{align-items:flex-start;text-align:left;justify-content:center;gap:20px;padding-left:7vw}
+  .recado h2{max-width:34vw}.carta{justify-items:start;max-width:34vw;font-size:18px;gap:16px}
+}
+@media(max-width:700px){.nuvem:nth-of-type(1){left:-9%!important;top:47%!important}.nuvem:nth-of-type(2){right:-9%!important;top:54%!important}}
+@media(max-height:700px) and (max-width:600px){.texto{gap:10px;padding-top:18px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.recado>*{opacity:1}}
+</style>
+</head>
+<body>
+
+<main id="pedido">
+  <div class="sol"></div>
+  <svg class="nuvem" style="left:4%;top:9%" viewBox="0 0 200 70"><path d="M20 66a22 22 0 0 1 8-42 34 34 0 0 1 62-6 28 28 0 0 1 46 14 18 18 0 0 1 44 34z"/></svg>
+  <svg class="nuvem" style="right:-3%;top:27%" viewBox="0 0 200 70"><path d="M16 66a18 18 0 0 1 14-32 30 30 0 0 1 52-12 34 34 0 0 1 60 8 20 20 0 0 1 40 36z"/></svg>
+  <svg class="morro" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#f3a98f" d="M0 90C160 10 300 20 470 80S820 10 1000 70V300H0z"/>
+    <path fill="#8fae5c" d="M0 150C220 70 420 80 600 120S880 110 1000 90V300H0z"/>
+    <path fill="#5f8f45" d="M0 215C260 130 640 130 1000 205V300H0z"/>
+  </svg>
+
+  <section class="texto">
+    <p id="abre"></p>
+    <h1>Quer namorar comigo?</h1>
+    <div class="botoes"><button id="sim">Sim!</button><button id="nao">Não</button></div>
+  </section>
+
+  <section class="turma">
+    <p class="fala" id="fala" data-q="1" aria-live="polite">A gente prometeu não chorar. Responde logo.</p>
+    <div class="bichos">
+      <button id="cao" aria-label="Paçoca, o cachorro caramelo">
+        <svg viewBox="0 0 200 230" aria-hidden="true">
+          <ellipse cx="104" cy="219" rx="78" ry="9" fill="#47733a"/>
+          <path class="rabo" d="M146 196c34 2 46-24 38-50-2-8-14-6-13 3 2 18-8 30-28 28z" fill="#c67a36"/>
+          <path d="M58 216c-10-58 8-104 44-104s58 46 50 104z" fill="#dc9049"/>
+          <path d="M122 118c24 18 36 58 30 98h-28c8-34 8-68-2-98z" fill="#bf7231"/>
+          <path d="M84 216c-6-40 2-70 18-70s22 30 16 70z" fill="#f8dfb7"/>
+          <path d="M54 219c-2-16 10-22 22-22s20 8 18 22zM108 219c-2-14 8-22 20-22s24 6 24 22z" fill="#f8dfb7"/>
+          <path d="M60 126c24 16 60 16 84 0l-8 18-26 4-10 22-12-22-22-6z" fill="#2f78c4"/>
+          <path d="M46 78c0-38 22-58 54-58s56 20 56 58-24 58-56 58-54-20-54-58z" fill="#dc9049"/>
+          <path d="M132 30c18 12 24 28 24 48 0 36-22 56-50 58 30-18 40-62 26-106z" fill="#bf7231"/>
+          <path d="M60 32C36 26 18 48 20 82c1 18 20 24 28 8 7-16 8-38 22-50zM142 32c24-6 42 16 40 50-1 18-20 24-28 8-7-16-8-38-22-50z" fill="#8d4c20"/>
+          <path d="M66 104c0-18 14-28 35-28s35 10 35 28-16 28-35 28-35-10-35-28z" fill="#f8dfb7"/>
+          <path d="M92 112h18v12a9 9 0 0 1-18 0z" fill="#ef6d82"/>
+          <path d="M78 106c8 10 18 8 23 0 5 8 15 10 23 0" fill="none" stroke="#4b2413" stroke-width="4" stroke-linecap="round"/>
+          <path d="M90 86c0-6 22-6 22 0s-6 12-11 12-11-6-11-12z" fill="#4b2413"/>
+          <circle cx="76" cy="70" r="8" fill="#4b2413"/><circle cx="126" cy="70" r="8" fill="#4b2413"/>
+          <circle cx="73" cy="67" r="3" fill="#fff"/><circle cx="123" cy="67" r="3" fill="#fff"/>
+        </svg>
+      </button>
+      <button id="gata" aria-label="Jujuba, a gata lilás">
+        <svg viewBox="0 0 200 230" aria-hidden="true">
+          <ellipse cx="102" cy="219" rx="76" ry="9" fill="#47733a"/>
+          <path d="M140 206c44 8 56-30 38-52-12-14-28-2-18 10 8 10 0 22-18 20z" fill="#7b68b4"/>
+          <path d="M54 217c-8-62 14-100 46-100s56 38 48 100z" fill="#a493d6"/>
+          <path d="M118 122c24 18 34 56 30 95h-26c8-34 8-64-4-95z" fill="#8673be"/>
+          <path d="M76 219c-2-16 4-20 12-20s14 6 13 20zM102 219c-1-14 4-20 13-20s14 6 12 20z" fill="#d9cff2"/>
+          <path d="M44 70 38 14c-1-8 6-10 12-5l36 28zM156 70l6-56c1-8-6-10-12-5l-36 28z" fill="#a493d6"/>
+          <path d="m53 46-3-22 20 16zM147 46l3-22-20 16z" fill="#f29bb0"/>
+          <path d="M34 84c0-34 28-52 66-52s66 18 66 52-30 50-66 50-66-16-66-50z" fill="#a493d6"/>
+          <path d="M138 40c20 10 28 26 28 44 0 32-28 48-58 50 34-18 44-54 30-94z" fill="#8673be"/>
+          <path d="M100 34v20M84 36l4 15M116 36l-4 15M36 78l15 4M37 94l14-1M164 78l-15 4M163 94l-14-1" stroke="#604c99" stroke-width="6" stroke-linecap="round"/>
+          <path d="M56 80c4-12 24-12 28 0-2 12-26 12-28 0zM116 80c4-12 24-12 28 0-2 12-26 12-28 0z" fill="#f7e27a"/>
+          <ellipse cx="71" cy="81" rx="4" ry="8" fill="#2e2054"/><ellipse cx="129" cy="81" rx="4" ry="8" fill="#2e2054"/>
+          <path d="M53 75c8-8 24-8 33 0M114 75c8-8 24-8 33 0" stroke="#2e2054" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M93 97h14l-7 8z" fill="#e0567a"/>
+          <path d="M100 105c0 9-12 11-16 4M100 105c0 9 12 11 16 4" stroke="#2e2054" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M56 100 24 96M56 108l-30 6M144 100l32-4M144 108l30 6" stroke="#efe9fb" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M54 126c28 14 64 14 92 0l4 14c-30 16-70 16-100 0z" fill="#e8493f"/>
+          <path d="m120 144 20-6 8 38-18 4z" fill="#c9332d"/>
+        </svg>
+      </button>
+      <button id="vaso" aria-label="Brotinho, o vasinho de planta">
+        <svg viewBox="0 0 200 230" aria-hidden="true">
+          <ellipse cx="102" cy="219" rx="62" ry="9" fill="#47733a"/>
+          <g class="broto">
+            <path d="M100 112c-4-22-2-38 2-54" stroke="#3f7a35" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M98 110C62 108 42 86 40 56c32 2 56 22 58 54z" fill="#4f9440"/><path d="M98 110C84 88 66 70 40 56" stroke="#3a7330" stroke-width="3" fill="none"/>
+            <path d="M102 110c4-28 24-46 58-46-2 30-24 48-58 46z" fill="#6db052"/><path d="M102 110c18-22 34-34 58-46" stroke="#4a8a3a" stroke-width="3" fill="none"/>
+            <path d="M76 24c8 2 12 6 14 10 2-12 6-20 12-26 8 6 12 14 14 26 4-5 8-8 14-10 4 26-8 42-28 42S72 50 76 24z" fill="#f0487a"/>
+            <path d="M102 8c8 6 12 14 14 26 4-5 8-8 14-10 4 26-8 42-28 42 12-14 12-38 0-58z" fill="#c92a5c"/>
+          </g>
+          <path d="M74 206v10c0 6 18 6 18 0v-10zM112 206v10c0 6 18 6 18 0v-10z" fill="#9c4528"/>
+          <path d="M54 130h96l-12 72c-2 8-8 10-14 10H80c-6 0-12-2-14-10z" fill="#e07b50"/>
+          <path d="M124 130h26l-12 72c-2 8-8 10-14 10h-14c10-20 14-50 14-82z" fill="#bf5c36"/>
+          <path d="M46 106h112c6 0 8 4 7 9l-3 14c-1 5-4 7-8 7H50c-4 0-7-2-8-7l-3-14c-1-5 1-9 7-9z" fill="#ef9063"/>
+          <path d="M132 106h26c6 0 8 4 7 9l-3 14c-1 5-4 7-8 7h-26z" fill="#cf6b43"/>
+          <path d="M56 160c-16 0-22-8-24-18M147 160c16-2 22-12 22-22" stroke="#9c4528" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="84" cy="162" r="7" fill="#4a1c10"/><circle cx="118" cy="162" r="7" fill="#4a1c10"/>
+          <circle cx="82" cy="159" r="2.6" fill="#fff"/><circle cx="116" cy="159" r="2.6" fill="#fff"/>
+          <path d="M91 174c3 10 17 10 20 0z" fill="#4a1c10"/>
+          <ellipse cx="73" cy="176" rx="7" ry="4.5" fill="#f7a58c"/><ellipse cx="129" cy="176" rx="7" ry="4.5" fill="#e88a70"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+  <svg class="tulipas" id="campo" aria-hidden="true"></svg>
+</main>
+
+<section id="flores" hidden>
+  <canvas id="luz"></canvas>
+  <canvas id="buque" role="img" aria-label="Buquê de tulipas cor-de-rosa feito de letrinhas, com pétalas caindo"></canvas>
+  <div class="recado">
+    <h2 id="oba" tabindex="-1">Você disse sim!</h2>
+    <div class="carta">
+      <p id="carta"></p>
+      <button id="denovo">Ver nascer de novo</button>
+    </div>
+  </div>
+</section>
+
+<script src="buque.js"></script>
+<script>
+{
+  /* ===== MUDE AQUI ===== */
+  const NOME = '';          // nome ou apelido dela, ex.: 'Bia'
+  const ASSINATURA = '';    // seu nome, ex.: 'Léo'
+  const ABERTURA = 'Queria eternizar as flores que vc mais gosta do meu jeitinho.';
+  const CARTA = 'Eu queria te dar flores que não murchassem. Então fiz essas. Eu te amo <3';
+  /* ===================== */
+
+  const $ = id => document.getElementById(id);
+  $('abre').textContent = (NOME ? `Oi, ${NOME}. ` : '') + ABERTURA;
+  $('carta').textContent = CARTA + (ASSINATURA ? ` Com amor, ${ASSINATURA}.` : '');
+  if (NOME) $('oba').textContent = `${NOME}, você disse sim!`;
+
+  const diz = (q, txt) => {
+    $('fala').dataset.q = q; $('fala').textContent = txt;
+    const b = document.querySelectorAll('.bichos button')[q];
+    b.classList.remove('pula'); void b.offsetWidth; b.classList.add('pula');
+  };
+  const FALAS = [
+    ['Oi! Eu sou o Paçoca. Já gostei de você e nem te cheirei ainda.', 'Se for sim, tem passeio? Pergunta séria.', 'Meu rabo tá assim desde que você abriu a página.'],
+    ['Jujuba. Não vou me levantar, mas tô torcendo.', 'Eu finjo que não ligo. Ligo um pouco.', 'Já separei o melhor lado do sofá pra você. O outro é meu.'],
+    ['Sou o Brotinho! Se você disser sim, eu tenho um monte de prima pra te apresentar.', 'Eu cresço com água, sol e boas notícias.', 'Tô segurando essa flor faz um tempão, viu?'],
+  ];
+  const vez = [0, 0, 0];
+  ['cao', 'gata', 'vaso'].forEach((id, q) => $(id).onclick = () => diz(q, FALAS[q][vez[q]++ % 3]));
+
+  const NAOS = [
+    ['Certeza?', 0, 'Acho que o dedo escorregou. Acontece, eu tropeço o tempo todo.'],
+    ['Certeza mesmo?', 1, 'Olha a cara do cachorro. Olha bem.'],
+    ['Ainda é não', 2, 'Vou fingir que não ouvi e continuar florido.'],
+  ];
+  let nao = 0;
+  $('nao').onclick = () => {
+    const n = NAOS[nao++];
+    if (n) { $('nao').textContent = n[0]; diz(n[1], n[2]); $('sim').style.setProperty('--e', 1 + nao * .06); }
+    else { $('nao').hidden = true; $('sim').style.setProperty('--e', 1); $('sim').textContent = 'Mudei de ideia: sim'; diz(1, 'Tudo bem, de verdade. Ninguém aqui vai ficar de mal com você.'); }
+  };
+
+  // canteiro da frente
+  const campo = $('campo');
+  const planta = () => {
+    const W = campo.clientWidth, H = campo.clientHeight, n = Math.ceil(W / 34), cores = ['#f0487a', '#ff6f8f', '#ffe3dc', '#d32f62'];
+    campo.innerHTML = Array.from({ length: n + 1 }, (_, i) => {
+      const x = i * 34 + (i * 37 % 17) - 8, k = .62 + (i * 53 % 40) / 100, y = H - 62 * k * H / 90;
+      return `<g transform="translate(${x} ${y}) scale(${k * H / 90})"><path d="M0 14V100" stroke="#2f6630" stroke-width="5"/><path d="M0 74C-20 62-22 40-20 26-6 38 0 54 0 74zM0 80C16 70 22 54 20 38 6 48 0 62 0 80z" fill="#3b7a38"/><path d="M-15-12c5 0 8 3 9 6 1-8 3-12 6-16 3 4 5 8 6 16 1-3 4-6 9-6C18 6 10 18 0 18S-18 6-15-12z" fill="${cores[i * 7 % 4]}"/></g>`;
+    }).join('');
+  };
+  const ro = new ResizeObserver(planta); ro.observe(campo);
+
+  const buque = new Buque($('buque'), $('luz'));
+  let pronto;
+  const prepara = () => pronto ??= buque.preparar();
+  setTimeout(prepara, 900);
+
+  async function florir() {
+    $('sim').disabled = true; $('pedido').classList.add('vai');
+    document.body.style.background = '#050505';
+    await Promise.all([prepara(), new Promise(r => setTimeout(r, 900))]);
+    $('pedido').hidden = true; $('flores').hidden = false;
+    $('oba').focus({ preventScroll: true });
+    buque.tocar();
+  }
+  $('sim').onclick = florir;
+  $('denovo').onclick = () => buque.tocar();
+}
+</script>
+</body>
+</html>
