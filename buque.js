@@ -307,7 +307,7 @@
   class Buque {
     constructor(tela, luz) {
       this.tela = tela; this.luz = luz; this.ctx = tela.getContext('2d'); this.lctx = luz.getContext('2d');
-      this.petalas = new Petalas(); this.seg = 0; this.rodando = false;
+      this.petalas = new Petalas(); this.broche = new Image(); this.broche.src = 'broche.png'; this.seg = 0; this.rodando = false;
       const r = sorteio(8);
       this.poeira = Array.from({ length: 70 }, () => [r.u(), r.u(), r.u(), r.u(), 1 + floor(r.u(0, 2))]);
       addEventListener('resize', () => { clearTimeout(this.esp); this.esp = setTimeout(() => this.pronto && this.preparar(), 250); });
@@ -474,7 +474,7 @@
         }
       }
       this.ctx.putImageData(this.img, 0, 0);
-      this.raios(fase, t); this.po(fase, t);
+      this.raios(fase, t); this.po(fase, t); this.prende(M, fase, t);
     }
     raios(fase, t) {
       const w = 96, h = this.luz.height, d = this.limg.data, asp = h / w, forca = .3 * ss(.15, .95, t), mx = this.cx / this.tela.width;
@@ -499,6 +499,18 @@
         c.fillText('.+*'[floor(gl * 3)], X, Y);
       }
       c.globalAlpha = 1;
+    }
+    // broche preso no laco: a imagem broche.png acompanha o giro do buque
+    prende(M, fase, t) {
+      const b = this.broche, p = clip((t - .88) / .12, 0, 1);
+      if (!p || !b.complete || !b.naturalWidth) return;
+      const y0 = KNOT_Y + .02, z0 = .72, x = M[2] * z0, y = M[4] * y0 + M[5] * z0, z = M[7] * y0 + M[8] * z0;
+      const k = this.foco / (DIST - z), lado = 1.0 * k * (1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2), c = this.ctx;
+      c.save();
+      c.translate(this.cx + k * x, this.cy - k * (y - MEIO)); c.rotate(-.1 + .05 * sin(2 * fase)); c.scale(M[0], 1);
+      c.imageSmoothingQuality = 'high'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = k * .08; c.shadowOffsetY = k * .05;
+      c.drawImage(b, -lado / 2, -lado / 2, lado, lado);
+      c.restore();
     }
     tocar() {
       this.seg = matchMedia('(prefers-reduced-motion: reduce)').matches ? INTRO : 0;
